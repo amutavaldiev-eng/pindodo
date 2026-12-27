@@ -1,0 +1,13 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import *
+router = DefaultRouter()
+router.register('',CategoryAPIView,basename='category')
+urlpatterns = [
+    path('category/',include(router.urls)),
+    path('products/',ProductListCreateAPIView.as_view(),name='product_list'),
+    path('products/<int:pk>/',ProductUpdateDeleteAPIView.as_view(),name='product_detail'),
+    path('deals/',GroupDealListCreateAPIView.as_view(),name='group_deals'),
+    path('deals/<int:pk>/',GroupDealDetailAPIView.as_view(),name='group_details'),
+]
+    
