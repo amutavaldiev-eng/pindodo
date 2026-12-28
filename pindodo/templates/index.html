@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Якҷоя — групповые закупки Корвона</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1736;
+  --ink2:#2a2552;
+  --saffron:#ffb703;
+  --pome:#e63946;
+  --turq:#14b8a6;
+  --cream:#fff6e5;
+  --paper:#fffdf8;
+  --muted:#6f6a8a;
+  --line:#eadfc8;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(27,23,54,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px,rgba(27,23,54,.06) 1px,transparent 0);background-size:22px 22px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3,.brand b{font-family:'Unbounded','Manrope',sans-serif}
+
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(255,246,229,.82);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.gem{width:34px;height:34px;transform:rotate(45deg);border-radius:9px;background:conic-gradient(from 45deg,var(--saffron),var(--pome),var(--turq),var(--saffron));display:grid;place-items:center;box-shadow:0 6px 16px rgba(230,57,70,.35)}
+.gem::after{content:"";width:12px;height:12px;background:var(--paper);border-radius:3px}
+.brand b{font-size:20px;letter-spacing:-.5px}
+.brand small{display:block;font-size:11px;color:var(--muted);margin-top:-3px}
+.btn{padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(135deg,var(--pome),#ff6b3d);color:#fff;box-shadow:0 8px 20px rgba(230,57,70,.35)}
+.btn.gold{background:var(--saffron);color:var(--ink);box-shadow:0 8px 20px rgba(255,183,3,.35)}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.small{padding:7px 14px;font-size:13px}
+.who{font-weight:800;font-size:14px;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--ink),var(--ink2) 55%,#3b2a63);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:
+   linear-gradient(135deg,transparent 74%,rgba(255,183,3,.18) 75% 76%,transparent 77%) 0 0/56px 56px,
+   linear-gradient(45deg,transparent 74%,rgba(20,184,166,.18) 75% 76%,transparent 77%) 0 0/56px 56px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 12s ease-in-out infinite}
+.b1{width:340px;height:340px;background:var(--pome);right:-60px;top:-80px}
+.b2{width:300px;height:300px;background:var(--turq);left:-80px;bottom:-120px;animation-delay:-5s}
+@keyframes float{50%{transform:translate(30px,-24px) scale(1.08)}}
+.heroin{position:relative;max-width:1180px;margin:auto;padding:64px 20px 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 0 var(--turq);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{font-size:clamp(34px,5.2vw,62px);line-height:1.05;margin:18px 0;font-weight:900;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--saffron);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%23e63946' stroke-width='3'/%3E%3C/svg%3E") repeat-x;background-size:40px 10px}
+.hero p{font-size:18px;color:#d9d4f0;max-width:520px}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.stats div b{font-family:'Unbounded';font-size:28px;display:block;color:var(--saffron)}
+.stats div span{font-size:13px;color:#c7c1e6}
+
+.demo{background:#fff;color:var(--ink);border-radius:26px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(3deg);animation:tilt 6s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(-2deg) translateY(-8px)}}
+.demo .art{height:130px;border-radius:18px;background:linear-gradient(135deg,#ffd166,#ef476f);display:grid;place-items:center;font-size:62px;position:relative}
+.demo .stamp{position:absolute;top:10px;right:10px}
+.demo small{color:var(--muted);font-weight:700}
+
+.ticker{background:var(--saffron);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.ticker div{display:inline-block;padding:10px 0;font-family:'Unbounded';font-weight:700;font-size:13px;animation:marq 30s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+main{max-width:1180px;margin:auto;padding:34px 20px 70px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{padding:9px 20px;border-radius:999px;font-weight:800;font-size:14px;color:var(--muted);transition:.2s}
+.seg button.on{background:var(--ink);color:#fff}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;padding:12px 18px 12px 44px;border-radius:999px;border:1px solid var(--line);background:#fff;outline:none;transition:.2s}
+.search input:focus{border-color:var(--pome);box-shadow:0 0 0 4px rgba(230,57,70,.12)}
+.search::before{content:"🔍";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px}
+select.sort{padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--turq);border-color:var(--turq);color:#fff;transform:scale(1.04)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;animation:rise .5s both}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 40px rgba(27,23,54,.16)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.art{height:150px;position:relative;display:grid;place-items:center;font-size:64px;overflow:hidden}
+.art::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(135deg,transparent 74%,rgba(255,255,255,.25) 75% 77%,transparent 78%) 0 0/34px 34px}
+.art span{position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.stamp{position:absolute;top:12px;right:12px;background:var(--pome);color:#fff;font-family:'Unbounded';font-weight:900;font-size:14px;padding:6px 10px;border-radius:12px;transform:rotate(6deg);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.pill{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92)}
+.pill.open{color:#0a8f80}.pill.success{color:#2b8a3e}.pill.failed{color:var(--pome)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:16px;line-height:1.25}
+.desc{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:'Unbounded';font-size:22px;color:var(--pome)}
+.price s{color:var(--muted);font-size:14px}
+.meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;background:var(--ink);color:#fff;padding:3px 10px;border-radius:8px;font-size:12px}
+.track{height:12px;border-radius:99px;background:repeating-linear-gradient(45deg,#f1e7d0,#f1e7d0 6px,#e9dcc0 6px,#e9dcc0 12px);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--saffron),var(--pome));position:relative;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.2s infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.card .btn{margin-top:auto;width:100%;text-align:center}
+.card.failed{filter:grayscale(.8);opacity:.7}
+
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--paper);border:2px dashed var(--line);border-radius:var(--radius)}
+.empty .big{font-size:56px}
+.empty h3{margin:10px 0 6px}
+.empty p{color:var(--muted);margin-bottom:16px}
+.sk{height:330px;border-radius:var(--radius);background:linear-gradient(100deg,#f3e8d1 30%,#fff6e5 50%,#f3e8d1 70%);background-size:300% 100%;animation:sk 1.3s infinite}
+@keyframes sk{to{background-position:-100% 0}}
+
+dialog{border:0;border-radius:26px;padding:0;max-width:440px;width:calc(100% - 28px);box-shadow:0 40px 80px rgba(27,23,54,.4);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(27,23,54,.55);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.mh{padding:22px 24px 0;display:flex;justify-content:space-between;align-items:center}
+.mh h2{font-size:20px}
+.x{width:34px;height:34px;border-radius:50%;background:#f3e8d1;font-size:18px}
+form{padding:16px 24px 24px;display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:5px}
+label input,label select,label textarea{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;outline:none;font-weight:600}
+label input:focus,label select:focus,label textarea:focus{border-color:var(--turq);box-shadow:0 0 0 4px rgba(20,184,166,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:6px;padding:16px 24px 0}
+.tabs button{flex:1;padding:10px;border-radius:12px;font-weight:800;background:#f3e8d1}
+.tabs button.on{background:var(--ink);color:#fff}
+.err{color:var(--pome);font-size:13px;font-weight:700;white-space:pre-line;min-height:0}
+
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:99;width:min(92vw,420px)}
+.toast{background:var(--ink);color:#fff;padding:13px 18px;border-radius:16px;font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:pop .25s;border-left:5px solid var(--saffron)}
+.toast.bad{border-color:var(--pome)}.toast.good{border-color:var(--turq)}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 50px}
+
+@media(max-width:860px){.heroin{grid-template-columns:1fr;padding:44px 20px}.demo{max-width:320px;margin:auto}}
+@media(max-width:560px){.bar{flex-wrap:wrap}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand"><div class="gem"></div><div><b>Якҷоя</b><small>вместе дешевле</small></div></div>
+    <span class="who" id="who" hidden></span>
+    <button class="btn gold small" id="addProductBtn" hidden>+ Товар</button>
+    <button class="btn dark small" id="addDealBtn" hidden>+ Группа</button>
+    <button class="btn ghost small" id="authBtn">Войти</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="heroin">
+    <div>
+      <span class="tag"><i class="dot"></i> Рынок «Корвон», Душанбе</span>
+      <h1>Вместе — <em>дешевле</em>. Прямо с рынка.</h1>
+      <p>Собери компанию соседей, коллег или родных. Как только группа наберётся, все покупают по оптовой цене Корвона.</p>
+      <div class="cta">
+        <button class="btn primary" id="heroGo">Смотреть группы</button>
+        <button class="btn ghost" style="color:#fff;border-color:#fff" id="heroSell">Я продавец</button>
+      </div>
+      <div class="stats">
+        <div><b id="stDeals">0</b><span>групп идёт</span></div>
+        <div><b id="stProducts">0</b><span>товаров</span></div>
+        <div><b id="stOff">0%</b><span>средняя скидка</span></div>
+      </div>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="art"><span>🌾</span><div class="stamp">−20%</div></div>
+      <div style="padding:12px 4px 4px">
+        <small>пример группы</small>
+        <h3 style="margin:2px 0 8px">Рис, мешок 25 кг</h3>
+        <div class="track"><div class="fill" style="width:70%"></div></div>
+        <div class="meta" style="margin-top:8px"><span>7 из 10 человек</span><span class="timer">2 д 5 ч</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div id="ticker"></div></div>
+
+<main id="catalog">
+  <div class="tools">
+    <div class="seg">
+      <button class="on" data-tab="deals">Группы</button>
+      <button data-tab="products">Товары</button>
+    </div>
+    <div class="search"><input id="q" placeholder="Поиск: рис, чай, ткань…"></div>
+    <select class="sort" id="sort"></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>Якҷоя · бета · сделано для рынка Корвон</footer>
+
+<dialog id="authDlg">
+  <div class="mh"><h2>Добро пожаловать</h2><button class="x" data-close>×</button></div>
+  <div class="tabs"><button class="on" data-mode="login">Вход</button><button data-mode="register">Регистрация</button></div>
+  <form id="authForm">
+    <label>Логин<input name="username" required autocomplete="username"></label>
+    <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+    <label id="p2" hidden>Повторите пароль<input name="password2" type="password" autocomplete="new-password"></label>
+    <div class="err" id="authErr"></div>
+    <button class="btn primary" id="authSubmit">Войти</button>
+  </form>
+</dialog>
+
+<dialog id="productDlg">
+  <div class="mh"><h2>Новый товар</h2><button class="x" data-close>×</button></div>
+  <form id="productForm">
+    <label>Категория<select name="category" id="pCat" required></select></label>
+    <label>Название<input name="name" required maxlength="100"></label>
+    <label>Описание<textarea name="description" rows="3" required></textarea></label>
+    <div class="row2">
+      <label>Розничная цена, сом.<input name="real_price" type="number" step="0.01" min="0" required></label>
+      <label>Цена в группе, сом.<input name="group_price" type="number" step="0.01" min="0" required></label>
+    </div>
+    <label>Минимум участников<input name="min_participants" type="number" min="2" value="2" required></label>
+    <div class="err" id="productErr"></div>
+    <button class="btn gold">Опубликовать</button>
+  </form>
+</dialog>
+
+<dialog id="dealDlg">
+  <div class="mh"><h2>Открыть группу</h2><button class="x" data-close>×</button></div>
+  <form id="dealForm">
+    <label>Товар<select name="product" id="dProduct" required></select></label>
+    <label>Набор до<input name="deadline" type="date" required></label>
+    <div class="err" id="dealErr"></div>
+    <button class="btn primary">Открыть группу</button>
+  </form>
+</dialog>
+
+<div id="toasts"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('ru-RU', {maximumFractionDigits: 2}) + ' сом.';
+
+const store = {
+  get(k){ try { return localStorage.getItem(k) } catch (e) { return null } },
+  set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) {} }
+};
+
+const S = {
+  access: store.get('access'),
+  refresh: store.get('refresh'),
+  username: store.get('username'),
+  tab: 'deals', cat: null, q: '', sort: 'new', locked: false,
+  cats: [], products: [], deals: []
+};
+
+function toast(text, kind){
+  const t = document.createElement('div');
+  t.className = 'toast ' + (kind || '');
+  t.textContent = text;
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3800);
+}
+
+function errText(d){
+  if (!d) return 'Нет связи с сервером';
+  if (typeof d === 'string') return d;
+  if (d.detail) return d.detail;
+  if (d.error) return d.error;
+  if (d.message) return d.message;
+  return Object.entries(d).map(([k, v]) => k + ': ' + [].concat(v).join(' ')).join('\n');
+}
+
+function setAuth(access, refresh, username){
+  S.access = access; S.refresh = refresh; S.username = username;
+  store.set('access', access); store.set('refresh', refresh); store.set('username', username);
+  renderUser();
+}
+
+async function api(path, method, body){
+  method = method || 'GET';
+  const open = path.startsWith('/accaunt/') && path !== '/accaunt/logout/';
+  const go = async () => {
+    const h = {'Content-Type': 'application/json'};
+    if (S.access && !open) h.Authorization = 'Bearer ' + S.access;
+    try {
+      const r = await fetch(path, {method, headers: h, body: body ? JSON.stringify(body) : undefined});
+      let data = null;
+      try { data = await r.json() } catch (e) {}
+      return {ok: r.ok, status: r.status, data};
+    } catch (e) {
+      return {ok: false, status: 0, data: null};
+    }
+  };
+  let res = await go();
+  if (res.status === 401 && S.refresh && !open){
+    const rr = await api('/accaunt/refresh/', 'POST', {refresh: S.refresh});
+    if (rr.ok){
+      S.access = rr.data.access; store.set('access', S.access);
+      if (rr.data.refresh){ S.refresh = rr.data.refresh; store.set('refresh', S.refresh) }
+    } else {
+      setAuth(null, null, null);
+    }
+    res = await go();
+  }
+  return res;
+}
+
+const list = d => Array.isArray(d) ? d : (d && d.results) || [];
+
+async function load(){
+  $('#grid').innerHTML = '<div class="sk"></div>'.repeat(6);
+  const [c, p, d] = await Promise.all([api('/category/'), api('/products/'), api('/deals/')]);
+  S.locked = [c, p, d].some(r => r.status === 401);
+  S.cats = c.ok ? list(c.data) : [];
+  S.products = p.ok ? list(p.data) : [];
+  S.deals = d.ok ? list(d.data) : [];
+  if (!S.locked && [c, p, d].some(r => !r.ok)) toast('Часть данных не загрузилась. Проверь, запущен ли сервер', 'bad');
+  renderAll();
+}
+
+const catById = () => Object.fromEntries(S.cats.map(c => [c.id, c]));
+const prodById = () => Object.fromEntries(S.products.map(p => [p.id, p]));
+
+const EMOJI = [
+  [/рис|круп|мук|зерн|пшен/i, '🌾'], [/чай|кофе|напит/i, '🍵'], [/ткан|текстил|шёлк|шелк|атлас/i, '🧵'],
+  [/электр|техник|телефон|гаджет/i, '🔌'], [/одежд|куртк|футбол/i, '👕'], [/обув|кроссов/i, '👟'],
+  [/сумк|рюкзак/i, '👜'], [/игруш|детск/i, '🧸'], [/посуд|кухн/i, '🍽️'], [/фрукт|овощ|яблок/i, '🍎'],
+  [/мяс|колбас/i, '🥩'], [/мёд|мед|сладост|конфет/i, '🍯'], [/инструм|строит/i, '🧰'], [/космет|парфюм/i, '🧴']
+];
+
+function art(p){
+  const cat = catById()[p && p.category];
+  const hay = (p ? p.name : '') + ' ' + (cat ? cat.name : '');
+  const hit = EMOJI.find(e => e[0].test(hay));
+  const h = ((p ? p.id : 0) * 47 + 20) % 360;
+  return {emoji: hit ? hit[1] : '🛍️', bg: `linear-gradient(135deg,hsl(${h} 85% 64%),hsl(${(h + 45) % 360} 85% 52%))`};
+}
+
+function left(dl){
+  if (!dl) return '—';
+  const end = dl.length > 10 ? new Date(dl) : new Date(dl + 'T23:59:59');
+  const ms = end - Date.now();
+  if (ms <= 0) return 'время вышло';
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  return d > 0 ? `${d} д ${h} ч ${m} м` : `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+const off = p => (p && +p.real_price) ? Math.round((1 - p.group_price / p.real_price) * 100) : 0;
+const STATUS = {open: 'Идёт набор', success: 'Набрана', failed: 'Не набралась'};
+
+function dealCard(d, i){
+  const p = prodById()[d.product];
+  const a = art(p);
+  const need = p ? p.min_participants : 0;
+  const n = typeof d.participants_count === 'number' ? d.participants_count : null;
+  const pct = n === null || !need ? 0 : Math.min(100, Math.round(n / need * 100));
+  const progress = n === null
+    ? `<div class="track"></div><div class="meta"><span>Нужно ${need} человек</span><span class="timer" data-dl="${esc(d.deadline)}">${left(d.deadline)}</span></div>`
+    : `<div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="meta"><span>${n} из ${need} человек</span><span class="timer" data-dl="${esc(d.deadline)}">${left(d.deadline)}</span></div>`;
+  return `<article class="card ${esc(d.status)}" style="animation-delay:${i * 50}ms">
+    <div class="art" style="background:${a.bg}"><span>${a.emoji}</span>
+      <div class="pill ${esc(d.status)}">${STATUS[d.status] || esc(d.status)}</div>
+      ${off(p) > 0 ? `<div class="stamp">−${off(p)}%</div>` : ''}</div>
+    <div class="body">
+      <h3>${esc(p ? p.name : 'Товар #' + d.product)}</h3>
+      <div class="price"><b>${p ? money(p.group_price) : '—'}</b>${p ? `<s>${money(p.real_price)}</s>` : ''}</div>
+      ${progress}
+      ${d.status === 'open' ? `<button class="btn primary" data-join="${d.id}">Вступить в группу</button>` : ''}
+    </div></article>`;
+}
+
+function productCard(p, i){
+  const a = art(p);
+  const cat = catById()[p.category];
+  return `<article class="card" style="animation-delay:${i * 50}ms">
+    <div class="art" style="background:${a.bg}"><span>${a.emoji}</span>
+      ${cat ? `<div class="pill open">${esc(cat.name)}</div>` : ''}
+      ${off(p) > 0 ? `<div class="stamp">−${off(p)}%</div>` : ''}</div>
+    <div class="body">
+      <h3>${esc(p.name)}</h3>
+      <div class="desc">${esc(p.description)}</div>
+      <div class="price"><b>${money(p.group_price)}</b><s>${money(p.real_price)}</s></div>
+      <div class="meta"><span>от ${p.min_participants} человек</span></div>
+      <button class="btn gold" data-start="${p.id}">Открыть группу</button>
+    </div></article>`;
+}
+
+function sorted(arr, tab){
+  const P = prodById();
+  const a = arr.slice();
+  if (S.sort === 'new') a.sort((x, y) => y.id - x.id);
+  if (S.sort === 'soon' && tab === 'deals') a.sort((x, y) => String(x.deadline).localeCompare(String(y.deadline)));
+  if (S.sort === 'discount') a.sort((x, y) => off(tab === 'deals' ? P[y.product] : y) - off(tab === 'deals' ? P[x.product] : x));
+  if (S.sort === 'cheap') a.sort((x, y) => (tab === 'deals' ? (P[x.product] || {group_price: 0}).group_price - (P[y.product] || {group_price: 0}).group_price : x.group_price - y.group_price));
+  return a;
+}
+
+function renderGrid(){
+  const g = $('#grid');
+  if (S.locked){
+    g.innerHTML = `<div class="empty"><div class="big">🔐</div><h3>Каталог открыт для своих</h3><p>Войдите или зарегистрируйтесь, чтобы увидеть группы и товары Корвона.</p><button class="btn primary" data-auth>Войти</button></div>`;
+    return;
+  }
+  const P = prodById();
+  const q = S.q.trim().toLowerCase();
+  let items, html;
+  if (S.tab === 'deals'){
+    items = S.deals.filter(d => {
+      const p = P[d.product];
+      if (S.cat && (!p || p.category !== S.cat)) return false;
+      if (q && !(p && p.name.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    html = sorted(items, 'deals').map(dealCard).join('');
+  } else {
+    items = S.products.filter(p => p.is_active !== false && (!S.cat || p.category === S.cat) && (!q || p.name.toLowerCase().includes(q)));
+    html = sorted(items, 'products').map(productCard).join('');
+  }
+  g.innerHTML = html || `<div class="empty"><div class="big">🧺</div><h3>Пока пусто</h3><p>${S.tab === 'deals' ? 'Групп ещё нет. Откройте первую!' : 'Товаров ещё нет.'}</p></div>`;
+}
+
+function renderChips(){
+  const all = `<button class="chip ${S.cat ? '' : 'on'}" data-cat="">Все</button>`;
+  $('#chips').innerHTML = all + S.cats.map(c => `<button class="chip ${S.cat === c.id ? 'on' : ''}" data-cat="${c.id}">${esc(c.name)}</button>`).join('');
+}
+
+function renderSort(){
+  const opts = S.tab === 'deals'
+    ? [['new', 'Сначала новые'], ['soon', 'Скоро закончатся'], ['discount', 'Больше скидка'], ['cheap', 'Дешевле']]
+    : [['new', 'Сначала новые'], ['discount', 'Больше скидка'], ['cheap', 'Дешевле']];
+  if (!opts.some(o => o[0] === S.sort)) S.sort = 'new';
+  $('#sort').innerHTML = opts.map(o => `<option value="${o[0]}" ${S.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('');
+}
+
+function countUp(el, to, suffix){
+  const t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - t0) / 900);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (suffix || '');
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function renderStats(){
+  const P = prodById();
+  const open = S.deals.filter(d => d.status === 'open').length;
+  const offs = S.products.map(off).filter(x => x > 0);
+  const avg = offs.length ? Math.round(offs.reduce((a, b) => a + b, 0) / offs.length) : 0;
+  countUp($('#stDeals'), open); countUp($('#stProducts'), S.products.length); countUp($('#stOff'), avg, '%');
+}
+
+function renderUser(){
+  const on = !!S.access;
+  $('#who').hidden = !on; $('#who').textContent = '👤 ' + (S.username || 'аккаунт');
+  $('#addProductBtn').hidden = !on; $('#addDealBtn').hidden = !on;
+  $('#authBtn').textContent = on ? 'Выйти' : 'Войти';
+}
+
+function renderAll(){ renderChips(); renderSort(); renderGrid(); renderStats(); }
+
+$('#ticker').innerHTML = ['🌾 Рис', '🍵 Чай', '🧵 Ткани', '🔌 Электроника', '👟 Обувь', '🍯 Мёд и сладости', '🧸 Игрушки', '🍽️ Посуда', '🧰 Инструменты']
+  .map(t => `<span>${t}</span>`).join('').repeat(4);
+
+setInterval(() => $$('.timer[data-dl]').forEach(el => el.textContent = left(el.dataset.dl)), 1000);
+
+$$('.seg button').forEach(b => b.onclick = () => {
+  $$('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  S.tab = b.dataset.tab; renderSort(); renderGrid();
+});
+$('#q').oninput = e => { S.q = e.target.value; renderGrid() };
+$('#sort').onchange = e => { S.sort = e.target.value; renderGrid() };
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.cat !== undefined){ S.cat = t.dataset.cat ? +t.dataset.cat : null; renderChips(); renderGrid(); }
+  if (t.dataset.join) join(+t.dataset.join);
+  if (t.dataset.start) startDeal(+t.dataset.start);
+  if (t.dataset.auth !== undefined) openAuth();
+  if (t.hasAttribute('data-close')) t.closest('dialog').close();
+});
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close() }));
+
+$('#heroGo').onclick = () => $('#catalog').scrollIntoView();
+$('#heroSell').onclick = () => S.access ? openProduct() : openAuth('register');
+
+let mode = 'login';
+function openAuth(m){
+  setMode(m || 'login');
+  $('#authErr').textContent = '';
+  $('#authDlg').showModal();
+}
+function setMode(m){
+  mode = m;
+  $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('#p2').hidden = m !== 'register';
+  $('#authSubmit').textContent = m === 'login' ? 'Войти' : 'Создать аккаунт';
+}
+$$('.tabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+$('#authBtn').onclick = async () => {
+  if (!S.access) return openAuth();
+  if (S.refresh) await api('/accaunt/logout/', 'POST', {refresh: S.refresh});
+  setAuth(null, null, null);
+  toast('Вы вышли из аккаунта');
+  load();
+};
+
+$('#authForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  $('#authErr').textContent = '';
+  if (mode === 'register'){
+    if (f.password !== f.password2){ $('#authErr').textContent = 'Пароли не совпадают'; return; }
+    const r = await api('/accaunt/register/', 'POST', {username: f.username, password: f.password, password2: f.password2});
+    if (!r.ok){ $('#authErr').textContent = errText(r.data); return; }
+  }
+  const r = await api('/accaunt/login/', 'POST', {username: f.username, password: f.password});
+  if (!r.ok){ $('#authErr').textContent = errText(r.data); return; }
+  setAuth(r.data.access, r.data.refresh, f.username);
+  $('#authDlg').close();
+  e.target.reset();
+  toast('Добро пожаловать, ' + f.username + '!', 'good');
+  load();
+};
+
+function openProduct(){
+  if (!S.access) return openAuth();
+  $('#pCat').innerHTML = S.cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('') || '<option value="">Нет категорий</option>';
+  $('#productErr').textContent = '';
+  $('#productDlg').showModal();
+}
+$('#addProductBtn').onclick = openProduct;
+
+$('#productForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  if (+f.group_price >= +f.real_price){ $('#productErr').textContent = 'Цена в группе должна быть ниже розничной'; return; }
+  const r = await api('/products/', 'POST', {category: +f.category, name: f.name, description: f.description, real_price: f.real_price, group_price: f.group_price, min_participants: +f.min_participants});
+  if (r.status === 403){ $('#productErr').textContent = 'Добавлять товары могут только продавцы'; return; }
+  if (!r.ok){ $('#productErr').textContent = errText(r.data); return; }
+  $('#productDlg').close(); e.target.reset();
+  toast('Товар опубликован', 'good');
+  load();
+};
+
+function startDeal(productId){
+  if (!S.access) return openAuth();
+  $('#dProduct').innerHTML = S.products.map(p => `<option value="${p.id}" ${p.id === productId ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  const t = new Date(Date.now() + 864e5 * 3);
+  const f = $('#dealForm').deadline;
+  f.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+  f.value = t.toISOString().slice(0, 10);
+  $('#dealErr').textContent = '';
+  $('#dealDlg').showModal();
+}
+$('#addDealBtn').onclick = () => startDeal(null);
+
+$('#dealForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const r = await api('/deals/', 'POST', {product: +f.product, deadline: f.deadline});
+  if (r.status === 403){ $('#dealErr').textContent = 'Открывать группы могут только покупатели'; return; }
+  if (!r.ok){ $('#dealErr').textContent = errText(r.data); return; }
+  $('#dealDlg').close();
+  toast('Группа открыта! Зовите друзей', 'good');
+  S.tab = 'deals';
+  $$('.seg button').forEach(x => x.classList.toggle('on', x.dataset.tab === 'deals'));
+  load();
+};
+
+async function join(id){
+  if (!S.access) return openAuth();
+  const r = await api(`/deals/${id}/join/`, 'POST', {quantity: 1});
+  if (r.status === 404 || r.status === 405) return toast('Вступление пока не подключено на сервере: нужен эндпоинт deals/<id>/join/', 'bad');
+  if (r.status === 403) return toast('Вступать в группы могут только покупатели', 'bad');
+  if (!r.ok) return toast(errText(r.data), 'bad');
+  toast('Вы в группе! 🎉', 'good');
+  load();
+}
+
+renderUser();
+load();
+</script>
+</body>
+</html>

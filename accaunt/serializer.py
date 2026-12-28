@@ -7,12 +7,17 @@ class RegisterSerilaizer(serializers.ModelSerializer):
     password2 = serializers.CharField(write_only=True)
     class Meta:
         model = CustomUser
-        fields = ['id','username','password','password2']
+        fields = ['id','username','phone','role','password','password2']
+
     def validate(self, data):
         if data['password'] != data['password2']:
             raise serializers.ValidationError('pass word not match')
-        return super().validate(data)
-    
-    def create(self,data):
-        user = CustomUser.objects.create_user(username=data['username'],password=data['password'])
+        return data
+
+    def create(self, data):
+        user = CustomUser.objects.create_user(
+            username=data['username'],
+            password=data['password'],
+            phone=data.get('phone'),
+            role=data.get('role', 'buyer'))
         return user
