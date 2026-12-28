@@ -15,6 +15,9 @@ urlpatterns = [
     path('products/<int:pk>/',ProductUpdateDeleteAPIView.as_view(),name='product_detail'),
     path('deals/',GroupDealListCreateAPIView.as_view(),name='group_deals'),
     path('deals/<int:pk>/',GroupDealDetailAPIView.as_view(),name='group_details'),
-    path('app/', TemplateView.as_view(template_name='index.html'), name='app')
+    path('orders/', OrderAPIView.as_view(),name='order'),
+    path('orders/<int:pk>/cancel/', OrderAPIView.as_view(),name='order_cansel'),
+    path('deals/<int:pk>/join/',JoinGroupAPIView.as_view(),name='Join'),
+    path('app/',TemplateView.as_view(template_name='index.html'), name='app')
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     
