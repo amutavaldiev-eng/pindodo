@@ -12,6 +12,11 @@ class CategoryAPIView(ModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
+    def get_permissions(self):
+        if self.request.method == 'GET':
+            return [IsAuthenticated()]
+        return [IsAdminUser()]
+
 
 
 
@@ -26,11 +31,22 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(seller=self.request.user)
 
+    def get_permissions(self):
+        if self.request.method == 'GET':
+            return [IsAuthenticated()]
+        return [IsSeller()]
+
 
 class ProductUpdateDeleteAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    permission_classes = [IsAuthenticated]
+
+
+    def get_permissions(self):
+        if self.request.method == 'GET':
+            return [IsAuthenticated()]
+        return [IsAuthenticated(),IsOwnerOrAdmin()]
+
     
     
 
@@ -44,6 +60,12 @@ class GroupDealListCreateAPIView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(creator=self.request.user)
 
+    def get_permissions(self):
+            if self.request.method == 'GET':
+                return [IsAuthenticated()]
+            return [IsBuyer()]
+    
+
 
 class GroupDealDetailAPIView(generics.RetrieveAPIView):
     queryset = GroupDeal.objects.all()
@@ -51,3 +73,5 @@ class GroupDealDetailAPIView(generics.RetrieveAPIView):
     permission_classes = [IsAuthenticated]
 
 
+
+    
